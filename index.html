@@ -96,7 +96,7 @@
     .section-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 1.35rem;
       font-weight: 700;
       padding: 8px 20px;
@@ -112,6 +112,16 @@
       background: var(--sky);
       transform: rotate(1deg);
       margin-top: 42px;
+    }
+
+    .section-badge svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .grid {
@@ -171,8 +181,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
       box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .icon-box svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .card-title {
@@ -217,25 +236,44 @@
         <h1>Tr. Amy's Classroom</h1>
       </div>
       <br />
-      <div class="subtitle">Lively Teaching · Learn to Live ✿</div>
+      <div class="subtitle">Lively Teaching · Learn to Live</div>
     </header>
 
     <!-- 互動遊戲區 -->
-    <div class="section-badge">🎮 English Games</div>
+    <div class="section-badge">
+      <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+      English Games
+    </div>
     <div class="grid">
       <a class="card mint" href="/phonics-arcade/">
-        <div class="icon-box">🕹️</div>
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+        </div>
         <div class="card-title">Phonics Arcade</div>
         <div class="card-desc">Gomoku 五子棋、Battleship 海戰棋，長短母音聽說大挑戰！</div>
+        <span class="tag">PLAY ▶</span>
+      </a>
+
+      <a class="card pink" href="/Christmas-Escape/">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 2L5 11h4l-3 7h12l-3-7h4L12 2z"/><path d="M12 18v4"/></svg>
+        </div>
+        <div class="card-title">Christmas Escape</div>
+        <div class="card-desc">聖誕節密室逃脫解謎遊戲，一起挑戰闖關！</div>
         <span class="tag">PLAY ▶</span>
       </a>
     </div>
 
     <!-- 上課工具區 -->
-    <div class="section-badge tools">🧰 Classroom Tools</div>
+    <div class="section-badge tools">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+      Classroom Tools
+    </div>
     <div class="grid">
       <a class="card peach" href="tools/homework-check.html">
-        <div class="icon-box">✅</div>
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
+        </div>
         <div class="card-title">作業訂正雙欄工具</div>
         <div class="card-desc">1–30 號雙欄同步紀錄，可自訂標題與一鍵重設！</div>
         <span class="tag">OPEN ▶</span>
@@ -243,7 +281,7 @@
     </div>
 
     <footer>
-      Made for fun & lively English class ✏️
+      Made for fun &amp; lively English class
     </footer>
   </div>
 </body>
