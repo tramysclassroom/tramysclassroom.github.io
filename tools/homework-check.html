@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>作業訂正雙欄工具</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #5A4618;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      width: 100%;
+      font-family: "DM Sans", "Zen Maru Gothic", sans-serif;
+      color: #5A4618;
+      background-color: #CFB055;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      padding: clamp(18px, 3vw, 40px);
+      position: relative;
+      overflow: hidden;
+      background: #CFB055;
+    }
+
+    .correction-grid {
+      width: 100%;
+      max-width: 1680px;
+      min-height: calc(100vh - clamp(48px, 8vw, 112px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 1.6vw, 24px);
+    }
+
+    .work-card {
+      min-width: 0;
+      border: 4px solid #FFFFFF;
+      border-radius: 34px;
+      box-shadow: 0 16px 0 #E8EEF5, 0 20px 38px #E2ECF5;
+      padding: clamp(20px, 2.4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      background: #465851;
+    }
+
+    .left-card {
+      border-bottom: 9px solid #278257;
+    }
+
+    .right-card {
+      background: #5B7885;
+      border-bottom: 9px solid #245FA8;
+    }
+
+    .title-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-row .title-input {
+      flex: 1;
+    }
+
+    .title-row .tool-button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .title-input {
+      width: 100%;
+      min-width: 0;
+      border: 3px solid #d9e7f0;
+      border-radius: 19px;
+      outline: none;
+      height: 66px;
+      padding: 12px 16px;
+      font-family: "Zen Maru Gothic", "DM Sans", sans-serif;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      color: #5a4618;
+      background: #fffef5;
+      box-shadow: inset 0 -4px 0 #E5F0F6;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .left-card .title-input:focus {
+      border-color: #278257;
+      box-shadow: 0 0 0 5px #F9E3AE;
+      transform: translateY(-1px);
+    }
+
+    .right-card .title-input:focus {
+      border-color: #245FA8;
+      box-shadow: 0 0 0 5px #FFE9B8;
+      transform: translateY(-1px);
+    }
+
+    .number-grid {
+      margin-top: clamp(28px, 4vw, 46px);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(9px, 1.1vw, 16px);
+      flex: 1;
+      align-content: center;
+    }
+
+    .student-number {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: clamp(50px, 6vw, 82px);
+      position: relative;
+      border: 0;
+      border-radius: 19px;
+      cursor: pointer;
+      font-family: "Zen Maru Gothic", "DM Sans", sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #243a5c;
+      background: #FFFFFF;
+      box-shadow: 0 5px 0 #d9e4ec;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 150ms ease, color 150ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .student-number:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #d1e0e9;
+    }
+
+    .student-number:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #d1e0e9;
+    }
+
+    .student-number:focus-visible {
+      outline: 4px solid #243a5c;
+      outline-offset: 3px;
+    }
+
+    .left-card .student-number[aria-pressed="true"] {
+      color: #FFFFFF !important;
+      background: #2E7D5B !important;
+      box-shadow: 0 5px 0 #173326 !important;
+    }
+
+    .right-card .student-number[aria-pressed="true"] {
+      color: #FFFFFF !important;
+      background: #2F5D73 !important;
+      box-shadow: 0 5px 0 #1D2D38 !important;
+    }
+
+    .student-number[aria-pressed="true"]::after {
+      content: "✓";
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      font-family: "DM Sans", sans-serif;
+      font-size: clamp(0.72rem, 1.25vw, 1rem);
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.95;
+    }
+
+    .back-link {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 10;
+      background: #ffffff;
+      color: #5a4618;
+      border: 3px solid #5a4618;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 #5a4618;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 760px) {
+      .correction-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .work-card {
+        min-height: 470px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .app-shell { padding: 14px; }
+      .work-card { padding: 17px; border-radius: 27px; }
+      .number-grid { gap: 8px; }
+      .student-number { border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="/">← 回首頁</a>
+  <main class="app-shell" aria-label="作業訂正工具">
+    <section class="correction-grid" aria-label="兩個作業訂正區域">
+      <article class="work-card left-card">
+        <div class="title-row">
+          <label class="sr-only" for="left-title">左側作業訂正標題</label>
+          <input id="left-title" class="title-input" type="text" value="作業訂正 ①" autocomplete="off" placeholder="輸入左側作業標題">
+          <button id="reset-left" class="tool-button rounded-xl px-4 py-2 font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2" type="button" style="background: rgb(255, 255, 255); color: rgb(90, 70, 24); font-weight: 900; font-size: 18px;">重設左區</button>
+        </div>
+        <div id="left-numbers" class="number-grid" aria-label="作業訂正一的學生號碼"></div>
+      </article>
+
+      <article class="work-card right-card">
+        <div class="title-row">
+          <label class="sr-only" for="right-title">右側作業訂正標題</label>
+          <input id="right-title" class="title-input" type="text" value="作業訂正 ②" autocomplete="off" placeholder="輸入右側作業標題">
+          <button id="reset-right" class="tool-button rounded-xl px-4 py-2 font-bold shadow-sm transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2" type="button" style="background: rgb(138, 100, 28); color: rgb(255, 255, 255); font-weight: 900; font-size: 18px;">重設右區</button>
+        </div>
+        <div id="right-numbers" class="number-grid" aria-label="作業訂正二的學生號碼"></div>
+      </article>
+    </section>
+
+    <template id="number-template">
+      <button class="student-number" type="button" aria-pressed="false"></button>
+    </template>
+  </main>
+
+  <script>
+    function createNumberButtons(gridId, groupName) {
+      const grid = document.getElementById(gridId);
+      const template = document.getElementById("number-template");
+
+      for (let number = 1; number <= 30; number += 1) {
+        const fragment = template.content.cloneNode(true);
+        const button = fragment.querySelector("button");
+
+        button.textContent = number;
+        button.setAttribute("aria-label", `${groupName}學生 ${number} 號，尚未完成`);
+
+        button.addEventListener("click", () => {
+          const completed = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(completed));
+          button.setAttribute(
+            "aria-label",
+            `${groupName}學生 ${number} 號，${completed ? "已完成" : "尚未完成"}`
+          );
+        });
+
+        grid.appendChild(fragment);
+      }
+    }
+
+    createNumberButtons("left-numbers", "左側");
+    createNumberButtons("right-numbers", "右側");
+
+    function resetGroup(gridId, groupName) {
+      document.querySelectorAll(`#${gridId} .student-number`).forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+        const number = button.textContent;
+        button.setAttribute("aria-label", `${groupName}學生 ${number} 號，尚未完成`);
+      });
+    }
+
+    document.getElementById("reset-left").addEventListener("click", () => resetGroup("left-numbers", "左側"));
+    document.getElementById("reset-right").addEventListener("click", () => resetGroup("right-numbers", "右側"));
+  </script>
+</body>
+</html>
