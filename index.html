@@ -6,141 +6,250 @@
   <title>Tr. Amy's Classroom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --tool: #0284c7;
-      --game: #d97706;
+      --paper: #fffaf0;
+      --dot: #eadbc8;
+      --ink: #2b2118;
+      --yellow: #ffd966;
+      --pink: #ffadad;
+      --mint: #b8f2e6;
+      --sky: #bae6fd;
+      --peach: #ffd6a5;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Comic Neue", "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 32px 18px 60px;
+      min-height: 100vh;
+      font-family: "Fredoka", "Comic Neue", "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      /* 可愛點點筆記本底紙 */
+      background-image: radial-gradient(var(--dot) 2px, transparent 2px);
+      background-size: 26px 26px;
+      padding: 36px 20px 70px;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
+    /* 可愛標題區（像貼在筆記本上的橫幅貼紙） */
     header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 42px;
+      position: relative;
+    }
+
+    .title-sticker {
+      display: inline-block;
+      background: var(--yellow);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 14px 34px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transform: rotate(-1.5deg);
+      position: relative;
+    }
+
+    .title-sticker::before {
+      content: "★";
+      position: absolute;
+      top: -18px;
+      left: -16px;
+      font-size: 2rem;
+      color: #ff6b6b;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .title-sticker::after {
+      content: "✦";
+      position: absolute;
+      bottom: -16px;
+      right: -14px;
+      font-size: 2rem;
+      color: #4ecdc4;
+      text-shadow: 2px 2px 0 var(--ink);
     }
 
     header h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      margin: 0 0 8px;
-      color: #0f172a;
-    }
-
-    header p {
-      font-size: 1.25rem;
-      color: var(--muted);
+      font-size: clamp(2rem, 5vw, 3.3rem);
       margin: 0;
+      letter-spacing: 0.5px;
     }
 
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      margin: 30px 0 14px;
-      padding-left: 12px;
-      border-left: 6px solid var(--tool);
+    .subtitle {
+      display: inline-block;
+      margin-top: 16px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(1deg);
     }
 
-    .section-title.games {
-      border-left-color: var(--game);
+    /* 分類小標籤 */
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 8px 20px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin: 28px 0 22px;
+      background: var(--pink);
+      transform: rotate(-1deg);
     }
 
+    .section-badge.tools {
+      background: var(--sky);
+      transform: rotate(1deg);
+    }
+
+    /* 卡片格線 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 26px;
     }
 
+    /* 貼紙＋紙膠帶卡片 */
     .card {
-      background: var(--card);
-      border: 3px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 22px 20px;
+      position: relative;
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      padding: 28px 22px 22px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 6px 0 #cbd5e1;
-      transition: transform 0.1s, border-color 0.15s;
+      gap: 10px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+
+    /* 頂部紙膠帶裝飾 */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(255, 214, 165, 0.88);
+      border: 2px dashed rgba(43, 33, 24, 0.35);
+    }
+
+    .card.mint { background: var(--mint); transform: rotate(-1deg); }
+    .card.peach { background: var(--peach); transform: rotate(1deg); }
+    .card.sky { background: var(--sky); transform: rotate(-0.8deg); }
+    .card.pink { background: #ffe5ec; transform: rotate(1.2deg); }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--tool);
-      box-shadow: 0 9px 0 #bae6fd;
+      transform: translate(-3px, -5px) rotate(0deg) scale(1.02);
+      box-shadow: 10px 10px 0 var(--ink);
     }
 
-    .card.game:hover {
-      border-color: var(--game);
-      box-shadow: 0 9px 0 #fde68a;
+    .card:active {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0 var(--ink);
     }
 
-    .icon { font-size: 2.3rem; }
-    .card-title { font-size: 1.45rem; font-weight: 700; }
-    .card-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.45; }
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .card-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .card-desc {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #4a3f35;
+    }
 
     .tag {
       align-self: flex-start;
       margin-top: auto;
       padding: 4px 12px;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #fff;
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
-    .card.game .tag {
-      background: #fef3c7;
-      color: #b45309;
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6b5e51;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Tr. Amy's Classroom</h1>
-      <p>英語互動遊戲與課堂小工具</p>
+      <div class="title-sticker">
+        <h1>Tr. Amy's Classroom</h1>
+      </div>
+      <br />
+      <div class="subtitle">Lively Teaching · Learn to Live ✿</div>
     </header>
 
     <!-- 互動遊戲區 -->
-    <div class="section-title games">Games｜互動遊戲</div>
+    <div class="section-badge">🎮 English Games</div>
     <div class="grid">
-      <a class="card game" href="/phonics-arcade/">
-        <div class="icon">🕹️</div>
+      <a class="card mint" href="/phonics-arcade/">
+        <div class="icon-box">🕹️</div>
         <div class="card-title">Phonics Arcade</div>
-        <div class="card-desc">Gomoku 五子棋、Battleship 海戰棋（長短母音聽說練習）</div>
-        <span class="tag">GAME</span>
+        <div class="card-desc">Gomoku 五子棋、Battleship 海戰棋，長短母音聽說大挑戰！</div>
+        <span class="tag">PLAY ▶</span>
       </a>
     </div>
 
-    <!-- 上課工具區（之後放進 tools/ 資料夾就能新增卡片） -->
-    <div class="section-title">Classroom Tools｜上課工具</div>
+    <!-- 上課工具區 -->
+    <div class="section-badge tools">🧰 Classroom Tools</div>
     <div class="grid">
-      <a class="card" href="#">
-        <div class="icon">⏱️</div>
-        <div class="card-title">即將新增</div>
-        <div class="card-desc">把你的其他 .html 工具上傳到這裡，就能直接點擊開啟</div>
+      <a class="card peach" href="#">
+        <div class="icon-box">⏱️</div>
+        <div class="card-title">Coming Soon</div>
+        <div class="card-desc">把你之前做的 .html 小工具上傳到這裡，就會變成可愛的按鈕囉！</div>
         <span class="tag">TOOL</span>
       </a>
     </div>
+
+    <footer>
+      Made for fun & lively English class ✏️
+    </footer>
   </div>
 </body>
 </html>
