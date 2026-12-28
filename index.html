@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tr. Amy's Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --tool: #0284c7;
+      --game: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Comic Neue", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 32px 18px 60px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+
+    header p {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin: 30px 0 14px;
+      padding-left: 12px;
+      border-left: 6px solid var(--tool);
+    }
+
+    .section-title.games {
+      border-left-color: var(--game);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 0 #cbd5e1;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tool);
+      box-shadow: 0 9px 0 #bae6fd;
+    }
+
+    .card.game:hover {
+      border-color: var(--game);
+      box-shadow: 0 9px 0 #fde68a;
+    }
+
+    .icon { font-size: 2.3rem; }
+    .card-title { font-size: 1.45rem; font-weight: 700; }
+    .card-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.45; }
+
+    .tag {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .card.game .tag {
+      background: #fef3c7;
+      color: #b45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tr. Amy's Classroom</h1>
+      <p>英語互動遊戲與課堂小工具</p>
+    </header>
+
+    <!-- 互動遊戲區 -->
+    <div class="section-title games">Games｜互動遊戲</div>
+    <div class="grid">
+      <a class="card game" href="/phonics-arcade/">
+        <div class="icon">🕹️</div>
+        <div class="card-title">Phonics Arcade</div>
+        <div class="card-desc">Gomoku 五子棋、Battleship 海戰棋（長短母音聽說練習）</div>
+        <span class="tag">GAME</span>
+      </a>
+    </div>
+
+    <!-- 上課工具區（之後放進 tools/ 資料夾就能新增卡片） -->
+    <div class="section-title">Classroom Tools｜上課工具</div>
+    <div class="grid">
+      <a class="card" href="#">
+        <div class="icon">⏱️</div>
+        <div class="card-title">即將新增</div>
+        <div class="card-desc">把你的其他 .html 工具上傳到這裡，就能直接點擊開啟</div>
+        <span class="tag">TOOL</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
