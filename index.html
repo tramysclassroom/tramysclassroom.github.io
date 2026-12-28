@@ -27,7 +27,6 @@
       font-family: "Fredoka", "Comic Neue", "Noto Sans TC", sans-serif;
       color: var(--ink);
       background-color: var(--paper);
-      /* 可愛點點筆記本底紙 */
       background-image: radial-gradient(var(--dot) 2px, transparent 2px);
       background-size: 26px 26px;
       padding: 36px 20px 70px;
@@ -38,7 +37,6 @@
       margin: 0 auto;
     }
 
-    /* 可愛標題區（像貼在筆記本上的橫幅貼紙） */
     header {
       text-align: center;
       margin-bottom: 42px;
@@ -95,7 +93,6 @@
       transform: rotate(1deg);
     }
 
-    /* 分類小標籤 */
     .section-badge {
       display: inline-flex;
       align-items: center;
@@ -114,16 +111,15 @@
     .section-badge.tools {
       background: var(--sky);
       transform: rotate(1deg);
+      margin-top: 42px;
     }
 
-    /* 卡片格線 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 26px;
+      gap: 28px;
     }
 
-    /* 貼紙＋紙膠帶卡片 */
     .card {
       position: relative;
       background: #ffffff;
@@ -139,7 +135,6 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
-    /* 頂部紙膠帶裝飾 */
     .card::before {
       content: "";
       position: absolute;
@@ -231,12 +226,15 @@
       <a class="card mint" href="/phonics-arcade/">
         <div class="icon-box">🕹️</div>
         <div class="card-title">Phonics Arcade</div>
+        <div class="card-desc">Gomoku 五子棋、Battleship 海戰棋，長短母音聽說大挑戰！</div>
         <span class="tag">PLAY ▶</span>
       </a>
     </div>
 
     <!-- 上課工具區 -->
-   <a class="card peach" href="tools/homework-check.html">
+    <div class="section-badge tools">🧰 Classroom Tools</div>
+    <div class="grid">
+      <a class="card peach" href="tools/homework-check.html">
         <div class="icon-box">✅</div>
         <div class="card-title">作業訂正雙欄工具</div>
         <div class="card-desc">1–30 號雙欄同步紀錄，可自訂標題與一鍵重設！</div>
